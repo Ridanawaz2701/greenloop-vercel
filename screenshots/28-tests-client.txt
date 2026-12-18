@@ -1,0 +1,27 @@
+
+ RUN  v2.1.9 /home/claude/GreenLoop/client
+
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > shows the server message and keeps the user on the page after a failed login 343ms
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > shows field errors from a 422 answer next to the inputs
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > sends a coordinator to the dashboard after a successful login
+ ✓ src/components/ProtectedRoute.test.jsx > ProtectedRoute > shows a loading state while the session is being checked
+ ✓ src/components/ProtectedRoute.test.jsx > ProtectedRoute > sends anonymous visitors to the login page
+ ✓ src/components/ProtectedRoute.test.jsx > ProtectedRoute > shows the page to an allowed role
+ ✓ src/components/ProtectedRoute.test.jsx > ProtectedRoute > shows a 403 message (not the page) to the wrong role
+ ✓ src/components/SlotCard.test.jsx > SlotCard > shows the slot details, material names and places left
+ ✓ src/components/SlotCard.test.jsx > SlotCard > offers "Request this slot" with the slot id in the link
+ ✓ src/components/SlotCard.test.jsx > SlotCard > disables the button and says so when the slot is full
+ ✓ src/components/SlotCard.test.jsx > SlotCard > is role-aware: coordinators get an edit link instead of a booking button
+ ✓ src/utils/format.test.js > calcCredit (same rule as the server) > splits the weight evenly across materials
+ ✓ src/utils/format.test.js > calcCredit (same rule as the server) > is zero without materials or with a bad weight
+ ✓ src/utils/format.test.js > calcCredit (same rule as the server) > accepts a numeric string from a form field and ignores unknown materials
+ ✓ src/utils/format.test.js > formatters > formats money, weight and dates
+ ✓ src/utils/format.test.js > fmtPhone > shows stored digits with a dash
+ ✓ src/components/StateBox.test.jsx > StateBox > announces errors assertively and loading politely
+ ✓ src/components/StateBox.test.jsx > StateBox > renders the empty state action
+ ✓ src/components/StateBox.test.jsx > StatusBadge > shows a readable label per status
+
+ Test Files  5 passed (5)
+      Tests  19 passed (19)
+   Start at  12:05:58
+   Duration  5.68s (transform 205ms, setup 392ms, collect 833ms, tests 966ms, environment 2.16s, prepare 423ms)

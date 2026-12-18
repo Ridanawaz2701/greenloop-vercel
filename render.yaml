@@ -1,0 +1,21 @@
+# Render.com blueprint: one web service serves the API and the built React client.
+# Create a free MongoDB Atlas cluster, paste its connection string into MONGODB_URI, then deploy.
+services:
+  - type: web
+    name: greenloop
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix client ci && npm --prefix client run build && npm --prefix server ci
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false            # set in the Render dashboard (never commit it)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AUTO_SEED
+        value: "true"          # fills an EMPTY database with demo data on first start
+      - key: SEED_PASSWORD
+        sync: false            # choose a password for the demo accounts

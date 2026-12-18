@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules/
+client/dist/
+# secrets: never commit these (copy server/.env.example to server/.env)
+.env
+.env.*
+!.env.example
+# logs and editor files
+*.log
+.DS_Store
+.vscode/
+coverage/

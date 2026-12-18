@@ -1,0 +1,7 @@
+**/node_modules
+client/dist
+**/.env
+.git
+screenshots
+assignment-2-php
+assignment-1-static

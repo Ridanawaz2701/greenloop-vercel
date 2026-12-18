@@ -1,0 +1,23 @@
+# One command demo:  JWT_SECRET=$(openssl rand -hex 32) docker compose up --build
+# then open http://localhost:5000  (demo accounts are created automatically on first start)
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      mongo: { condition: service_healthy }
+    ports: ["5000:5000"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/greenloop
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (see README)}
+      AUTO_SEED: "true"
+      SEED_PASSWORD: ${SEED_PASSWORD:-Demo@12345}
+      COOKIE_SECURE: "false"   # plain http://localhost demo; remove when serving over HTTPS
+volumes:
+  mongo-data:

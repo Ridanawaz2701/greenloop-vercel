@@ -1,0 +1,22 @@
+{
+  "name": "greenloop",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GreenLoop - Recycling Pickup Coordinator (CS344 Assignment 3, MERN)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "inspect": "npm --prefix server run inspect",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

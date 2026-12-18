@@ -1,0 +1,89 @@
+
+> greenloop-server@3.0.0 test
+> NODE_ENV=test node --test --test-concurrency=1 --test-reporter=spec "tests/**/*.test.js"
+
+▶ registration
+  ✔ creates a resident, sets an httpOnly cookie, never returns the hash (34.81186ms)
+  ✔ the password is stored as a bcrypt hash, not as text (7.264909ms)
+  ✔ a "role" sent in the body is ignored (no self-promotion to coordinator) (13.716298ms)
+  ✔ weak password, bad email and short name get 422 with per-field messages (9.200865ms)
+  ✔ duplicate email gets 409 (6.740493ms)
+✔ registration (265.811926ms)
+▶ login, session and logout
+  ✔ correct credentials give 200 and a working session (17.436385ms)
+  ✔ wrong password and unknown email both get the same 401 message (13.650316ms)
+  ✔ NoSQL injection in the login body is rejected (422), never a login (6.783093ms)
+  ✔ /me without a cookie is 401 (3.941442ms)
+  ✔ a tampered or wrongly signed token is treated as logged out (401) (6.993735ms)
+  ✔ logout clears the cookie and ends the session (24.302292ms)
+  ✔ a token for a deleted user stops working (18.683179ms)
+✔ login, session and logout (92.480157ms)
+▶ request hygiene
+  ✔ login attempts are rate limited (429) (32.269258ms)
+  ✔ a browser request from another origin is refused (403) (2.637628ms)
+  ✔ a same-origin Origin header is accepted (7.896381ms)
+  ✔ a form-encoded body gets 415 and broken JSON gets 400 (6.771696ms)
+  ✔ unknown API routes return a JSON 404 (2.973492ms)
+  ✔ security headers are present and the framework is not advertised (2.798429ms)
+✔ request hygiene (56.931468ms)
+▶ creating a request
+  ✔ 201: pending, credit calculated by the server, a place is taken (39.508844ms)
+  ✔ 401 without a login (5.316375ms)
+  ✔ 403 for a coordinator (only residents book pickups) (10.979892ms)
+  ✔ 422 with an error per field for empty and wrongly typed input (15.909752ms)
+  ✔ 422 for weight out of range, bad phone and unknown slot or material (29.310541ms)
+  ✔ 422: fully booked slot, unaccepted material, overweight load (35.7524ms)
+  ✔ 422: the same phone cannot book the same slot twice, nor two slots on one day (43.736373ms)
+  ✔ text such as <script> is stored as plain text, never interpreted (18.568852ms)
+✔ creating a request (426.860318ms)
+▶ ownership
+  ✔ the owner can read, and the list only holds their own requests (24.825404ms)
+  ✔ another resident gets 403 on read, edit and delete of someone else's request (21.530039ms)
+  ✔ another resident's list does not contain it (9.038819ms)
+  ✔ anonymous users get 401 on every request endpoint (11.821189ms)
+  ✔ the owner edits a pending request: values and credit change (200) (21.412658ms)
+  ✔ moving the request to another slot returns the old place and takes a new one (71.55408ms)
+  ✔ validation also applies to edits (422) (13.378686ms)
+  ✔ cancelling returns the place; a second cancel is 404; a bad id is 400 (50.645221ms)
+✔ ownership (246.010684ms)
+▶ coordinator workflow
+  ✔ a resident cannot change a status (403) (5.397972ms)
+  ✔ the coordinator sees everyone's requests, with the owner, and can filter and page (93.551541ms)
+  ✔ pending → confirmed → collected, with history; collected frees the place (46.884736ms)
+  ✔ illegal transitions get 409 and invalid statuses get 422 (20.969913ms)
+  ✔ a collected pickup is kept: residents get 409 on delete, coordinators can remove it (12.9147ms)
+  ✔ rejecting frees the place, and a rejected or confirmed request can no longer be edited (409) (103.769329ms)
+✔ coordinator workflow (302.392465ms)
+▶ concurrency
+  ✔ six people racing for the last place: exactly one wins, the slot never overbooks (162.52544ms)
+✔ concurrency (162.779648ms)
+▶ reading slots (public)
+  ✔ lists all 8 seeded slots with spaceLeft (37.940794ms)
+  ✔ filters by zone, day and material (36.724809ms)
+  ✔ free-text search matches zones and material names (23.338158ms)
+  ✔ "only slots with space" hides full slots; regex characters are matched literally (21.133964ms)
+  ✔ an object-style filter (?zone[$ne]=x) is rejected with 400 (11.857706ms)
+  ✔ single slot: 200, malformed id 400, unknown id 404 (21.391396ms)
+  ✔ /api/meta lists materials with rates and the zones (8.737122ms)
+✔ reading slots (public) (366.339144ms)
+▶ managing slots (coordinator only)
+  ✔ anonymous users get 401, residents get 403 (43.304819ms)
+  ✔ a coordinator creates a slot (201), and duplicates get 409 (34.236969ms)
+  ✔ invalid slot data gets 422 with field errors (28.62069ms)
+  ✔ capacity cannot drop below the places already taken (18.946288ms)
+  ✔ a slot with active requests cannot move day/time, but its capacity can change (76.8113ms)
+  ✔ delete: 204 for an unused slot, 409 once it has requests, 404 for unknown (52.163269ms)
+✔ managing slots (coordinator only) (255.189144ms)
+▶ statistics (MongoDB aggregation)
+  ✔ public stats need no login and contain no personal data (20.788721ms)
+  ✔ my stats and the summary are protected: 401 anonymous, 403 for a resident on the summary (22.587226ms)
+  ✔ numbers follow the workflow (249.411504ms)
+✔ statistics (MongoDB aggregation) (543.113739ms)
+ℹ tests 57
+ℹ suites 10
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4942.231821

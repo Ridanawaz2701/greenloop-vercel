@@ -1,0 +1,78 @@
+database: greenloop  (mongodb://127.0.0.1:27017/greenloop)
+
+== users: 5 documents
+   indexes: _id_, email_1 (unique)
+   {
+     "_id": "6b1e8a022ca5bb962b07e703",
+     "name": "Ayesha Khan",
+     "email": "ayesha@greenloop.test",
+     "passwordHash": "$2b$12$LCPvA3dxf/WMO… (bcrypt hash, 60 chars)",
+     "role": "resident",
+     "createdAt": "2026-12-13T12:05:22.378Z",
+     "updatedAt": "2026-12-13T12:05:22.378Z",
+     "__v": 0
+   } 
+
+== materials: 6 documents
+   indexes: _id_, code_1 (unique)
+   {
+     "_id": "6b1e8a012ca5bb962b07e6f1",
+     "code": "paper",
+     "label": "Paper & newspaper",
+     "ratePerKg": 40,
+     "sortOrder": 0,
+     "__v": 0
+   } 
+
+== slots: 8 documents
+   indexes: _id_, zone_1_day_1_timeRange_1 (unique), day_1
+   {
+     "_id": "6b1e8a012ca5bb962b07e6f8",
+     "zone": "Satellite Town",
+     "day": "Monday",
+     "timeRange": "09:00–11:00",
+     "capacity": 8,
+     "booked": 6,
+     "maxKg": 40,
+     "materials": [
+       "paper",
+       "cardboard",
+       "plastic"
+     ],
+     "__v": 0,
+     "createdAt": "2026-12-13T12:05:21.994Z",
+     "updatedAt": "2026-12-13T12:05:22.399Z"
+   } 
+
+== pickuprequests: 9 documents
+   indexes: _id_, user_1, slot_1, user_1_createdAt_-1, status_1_createdAt_-1, zone_1, one_active_request_per_phone_per_slot (unique) (partial: active=true), one_active_request_per_phone_per_day (unique) (partial: active=true)
+   {
+     "_id": "6b1e8a1233152dbf24dc9eba",
+     "user": "6b1e8a022ca5bb962b07e703",
+     "slot": "6b1e8a012ca5bb962b07e6fb",
+     "zone": "Bahria Town Phase 4",
+     "day": "Wednesday",
+     "timeRange": "08:00–10:00",
+     "name": "Ayesha Khan",
+     "phone": "03001234567",
+     "address": "House 14, Street 6, Saddar",
+     "materials": [
+       "plastic",
+       "glass"
+     ],
+     "weight": 14,
+     "credit": 490,
+     "notes": "Gate 2, ring the bell",
+     "status": "confirmed",
+     "active": true,
+     "statusHistory": [
+       {
+         "status": "pending",
+         "by": "6b1e8a022ca5bb962b07e703",
+         "note": "",
+         "at": "2026-12-13T12:05:38.734Z"
+       },
+       {
+         "status": "confirmed",
+         "at": "2026-12-13T12:05:45.122Z",
+         "by": "6b1e8a022ca5bb962b07e701",
