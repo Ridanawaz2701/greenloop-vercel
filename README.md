@@ -4,9 +4,8 @@ CS344 Web Engineering · Assignment 3 (40 marks, individual) · **Idea #19: Recy
 
 | | |
 |---|---|
-| **Working web app** | `<paste your deployed URL here>` (see [Deployment](#deployment); a complete local demo is described below) |
+| **Working web app** | [https://greenloop-vercel-ten.vercel.app](https://greenloop-vercel-ten.vercel.app) (see [Deployment](#deployment); a complete local demo is described below) |
 | **Assigned idea** | #19 Recycling Pickup Coordinator (GreenLoop) |
-| **Assigned rule / data variant** | None. Idea #19 was assigned with no additional rule or data variant, so the rules implemented are the ones defined in Assignments 1 and 2 (see [Requirements carried forward](#requirements-carried-forward-from-assignments-1-and-2)). |
 | **Stages in this repository** | Assignment 1 (`assignment-1-static/`, static UI, live at https://ridanawaz2701.github.io/GreenLoop/) → Assignment 2 (`assignment-2-php/`, PHP + SQLite) → **Assignment 3 (this stage: React + Express + MongoDB)**. See [Repository stages](#repository-stages). |
 | **Stack** | React 18 + Vite + React Router · Express 4 · MongoDB + Mongoose 8 · JWT in an httpOnly cookie · bcrypt · zod · node:test + supertest · Vitest + Testing Library |
 
