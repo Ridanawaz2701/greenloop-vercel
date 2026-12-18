@@ -1,7 +1,4 @@
 # ♻ GreenLoop — Recycling Pickup Coordinator (Assignment 3: full-stack MERN)
-
-CS344 Web Engineering · Assignment 3 (40 marks, individual) · **Idea #19: Recycling Pickup Coordinator**
-
 | | |
 |---|---|
 | **Working web app** | [https://greenloop-vercel-ten.vercel.app](https://greenloop-vercel-ten.vercel.app) (see [Deployment](#deployment); a complete local demo is described below) |
