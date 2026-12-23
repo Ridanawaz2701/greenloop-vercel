@@ -22,13 +22,13 @@ Coordinator accounts are created by seed data only; the sign-up form always crea
 
 ## Screenshots
 
-All screenshots were captured from the running application (`screenshots/_capture.py`); the three terminal images are the real output of the test runs and `npm run inspect`.
+All screenshots were captured from the running application. Numbers 1, 2, 3, 6, 7, 8, 14, 15, 19, 23 and 32 show the current design on the live site; the other app screens were captured earlier with `screenshots/_capture.py` and show the same features in the previous design. The three terminal images are the real output of the test runs and `npm run inspect`.
 
 ### Browsing slots (public)
 
 | | |
 |---|---|
-| ![Home](screenshots/01-home-desktop.png) **1. Home / slots (desktop).** Live "open places" board from `GET /api/stats/public`, search + filters, slot cards. | ![Filtered](screenshots/02-slots-filtered.png) **2. Search and filter.** Text search plus zone, material, day and "only slots with space". |
+| ![Home](screenshots/01-home-desktop.png) **1. Home (desktop).** The week strip shows the open places per day; the truck stands on today. | ![Filtered](screenshots/02-slots-filtered.png) **2. Search and filter.** Saturday chosen in the week strip; text search, zone, material and "only slots with space" below it. |
 | ![Empty](screenshots/03-state-empty.png) **3. Empty state.** No result, with a reset action. | ![Loading](screenshots/04-state-loading.png) **4. Loading state.** Skeleton cards while the API answers. |
 | ![Error](screenshots/05-state-error.png) **5. Error state.** Network failure with a retry button. | ![Mobile](screenshots/06-home-mobile.png) **6. Mobile layout.** Single column. |
 | ![Menu](screenshots/07-mobile-menu.png) **7. Mobile menu.** Collapsing navigation. | |
@@ -45,15 +45,15 @@ All screenshots were captured from the running application (`screenshots/_captur
 | | |
 |---|---|
 | ![Empty requests](screenshots/11-my-requests-empty.png) **11. Empty state** for a new account. | ![Validation](screenshots/12-request-validation.png) **12. Form validation** (empty submit). |
-| ![Server rule](screenshots/13-request-server-rule.png) **13. Server-side rule.** The API rejects a second pickup on the same day for one phone (HTTP 422, message shown on the field). | ![Filled](screenshots/14-request-form-filled.png) **14. Request form** with live credit estimate; unaccepted materials are disabled for the chosen slot. |
-| ![My requests](screenshots/15-my-requests.png) **15. My requests** after a successful booking (success toast, status badges, personal summary, status tabs). | ![Edit](screenshots/16-edit-request.png) **16. Edit** a pending request. |
+| ![Server rule](screenshots/13-request-server-rule.png) **13. Server-side rule.** The API rejects a second pickup on the same day for one phone (HTTP 422, message shown on the field). | ![Filled](screenshots/14-request-form.png) **14. Request form** with material tiles and the credit estimate, which updates as you type. Once a slot is chosen, materials it does not accept are disabled. |
+| ![My requests](screenshots/15-my-requests.png) **15. My requests** with the personal summary, status tabs, progress steps and **Add to calendar** on a confirmed pickup. | ![Edit](screenshots/16-edit-request.png) **16. Edit** a pending request. |
 | ![Cancel](screenshots/17-cancel-dialog.png) **17. Confirm dialog** before cancelling (keyboard accessible, Escape closes). | |
 
 ### Coordinator (new in Assignment 3)
 
 | | |
 |---|---|
-| ![Dashboard](screenshots/19-coordinator-dashboard.png) **19. Dashboard.** Summary cards and bar lists built from `GET /api/stats/summary` (MongoDB aggregation), then the request table with pagination. | ![Filtered](screenshots/20-dashboard-filtered.png) **20. Filter** requests by status, zone or free text. |
+| ![Dashboard](screenshots/19-coordinator-dashboard.png) **19. Dashboard.** Summary cards and bar lists built from `GET /api/stats/summary` (MongoDB aggregation), then **Export CSV** and the request table with filters and pagination. | ![Filtered](screenshots/20-dashboard-filtered.png) **20. Filter** requests by status, zone or free text. |
 | ![Reject](screenshots/21-reject-dialog.png) **21. Reject with a note** the resident will see. | ![Changed](screenshots/22-status-changed.png) **22. Status changed.** A confirmation toast and refreshed counts. |
 | ![Slots](screenshots/23-manage-slots.png) **23. Manage slots.** | ![Slot validation](screenshots/24-slot-form-validation.png) **24. Slot form validation** (422 errors per field). |
 | ![Mobile dashboard](screenshots/25-dashboard-mobile.png) **25. Responsive table.** On a phone each row becomes a labelled card. | |
@@ -63,7 +63,7 @@ All screenshots were captured from the running application (`screenshots/_captur
 | | |
 |---|---|
 | ![API docs](screenshots/26-api-docs.png) **26. API documentation** (Swagger UI at `/api/docs`). | ![API tests](screenshots/27-tests-api.png) **27. API tests: 57 passing** (normal, validation, unauthorized, concurrency). |
-| ![Client tests](screenshots/28-tests-client.png) **28. Client tests: 19 passing** (30 since the calendar enhancement). | ![MongoDB](screenshots/29-mongodb-data.png) **29. MongoDB contents** from `npm run inspect`: collections, unique and partial unique indexes, a bcrypt-hashed password. |
+| ![Client tests](screenshots/28-tests-client.png) **28. Client tests: 19 passing** (40 with the enhancements below). | ![MongoDB](screenshots/29-mongodb-data.png) **29. MongoDB contents** from `npm run inspect`: collections, unique and partial unique indexes, a bcrypt-hashed password. |
 
 ## Run it locally
 
@@ -107,7 +107,7 @@ JWT_SECRET=$(openssl rand -hex 32) docker compose up --build     # then open htt
 
 ```bash
 npm run test:server   # 57 API tests against a real MongoDB (database greenloop_test, wiped on each run)
-npm run test:client   # 30 Vitest tests
+npm run test:client   # 40 Vitest tests
 npm test              # both
 ```
 
@@ -121,7 +121,7 @@ npm test              # both
 
 | Requirement | Where it is enforced now |
 |---|---|
-| Browse weekly slots with search, zone, material and day filters, "only slots with space" | `GET /api/slots` (`server/src/services/slots.js`), `SlotFilters.jsx`. Zone and "only with space" are remembered between visits (as in Assignment 2) |
+| Browse weekly slots with search, zone, material and day filters, "only slots with space" | `GET /api/slots` (`server/src/services/slots.js`), `SlotFilters.jsx`, and `WeekStrip.jsx` for the day. Zone and "only with space" are remembered between visits (as in Assignment 2) |
 | Slot capacity; the last place goes to one person only | `reservePlace()` atomic `$inc` (race test in `requests.test.js`) |
 | A slot only accepts listed materials; max kg per request | `checkRules()` in `services/requests.js` |
 | One phone cannot book a slot twice or two slots on one day | `checkRules()` **and** partial unique indexes in `PickupRequest.js` |
@@ -140,6 +140,20 @@ npm test              # both
 ### Enhancement: Add to calendar
 
 A resident with a **confirmed** pickup can press **Add to calendar** on *My requests*. The browser downloads a standard `.ics` file (Google Calendar, Outlook, Apple Calendar) with the next pickup date and time, the address, the materials to have ready and a 1-hour reminder. It runs entirely in the client, so the API and database are unchanged. Code: `client/src/utils/calendar.js` and `client/src/components/AddToCalendarButton.jsx`.
+
+### Enhancement: Export requests as CSV
+
+On the dashboard a coordinator can press **Export CSV** to download the requests that match the current search, status and zone filters (all pages, not only the visible one) and open them in Excel or Google Sheets, for example as a collection list for the driver. It uses the existing `GET /api/requests` endpoint, so the server's coordinator check still applies and the API is unchanged. Text that looks like a spreadsheet formula is made harmless. Code: `client/src/utils/csv.js` and `client/src/components/ExportCsvButton.jsx`.
+
+### Enhancement branches
+
+Each enhancement was made on its own branch and merged with a pull request.
+
+| Enhancement | Branch | Commit by | Pull request |
+|---|---|---|---|
+| Add to calendar | `feature/add-to-calendar` | Nida (`a497f73`) | [#1](https://github.com/Ridanawaz2701/greenloop-vercel/pull/1) |
+| Export requests as CSV | `feature/export-csv` | Amna (`f178d21`) | [#2](https://github.com/Ridanawaz2701/greenloop-vercel/pull/2) |
+| Interface refresh | `feature/ui-refresh` | Amna (`9bfccc1`) | [#3](https://github.com/Ridanawaz2701/greenloop-vercel/pull/3) |
 
 ## PHP data model → MongoDB collections
 
@@ -178,7 +192,7 @@ Status codes used on purpose: 200, 201, 204, 400 (malformed id/JSON/filter), 401
 ## Testing
 
 * **`server/tests` (57 tests, node:test + supertest, real MongoDB):** registration/login/logout, bcrypt storage, role escalation attempt, NoSQL injection, forged/deleted-user tokens, rate limiting, CSRF origin and content-type checks, slot filters, full CRUD for slots and requests, every business rule, **ownership (403) and unauthenticated (401) cases on every protected endpoint**, the status workflow and illegal transitions, statistics, and a **concurrency test** (six people race for the last place; exactly one wins).
-* **`client/src` (30 tests, Vitest + Testing Library):** calendar file (dates, escaping, only for confirmed requests), credit calculation (matches the server), route guard behaviour for anonymous / allowed / wrong role, role-aware slot cards, login form error handling, state components.
+* **`client/src` (40 tests, Vitest + Testing Library):** calendar file (dates, escaping, only for confirmed requests), CSV export (quoting, formulas, all pages, errors), week strip (open places per day, day filter, truck position), credit calculation (matches the server), route guard behaviour for anonymous / allowed / wrong role, role-aware slot cards, login form error handling, state components.
 
 ## Repository stages
 
@@ -214,13 +228,13 @@ The stages are also kept in their own earlier repositories (above). A 5-minute d
 | Express REST API and HTTP behaviour (8) | `server/src/routes`, `services`, OpenAPI at `/api/docs`, [docs/API.md](docs/API.md), deliberate status codes |
 | MongoDB schema, persistence, validation (7) | `server/src/models`, indexes, atomic counters, seed script, [data-model mapping](docs/DATA_MODEL_MAPPING.md), screenshot 29 |
 | Authentication, authorization, safe configuration (7) | bcrypt, httpOnly JWT cookie, role and ownership checks, env-based secrets, `.env.example`, Helmet, rate limiting |
-| Integration, additional feature, tests (5) | Coordinator workflow + aggregation dashboards; 57 API + 30 client tests incl. unauthorized cases |
+| Integration, additional feature, tests (5) | Coordinator workflow + aggregation dashboards; 57 API + 40 client tests incl. unauthorized cases |
 | GitHub history, README, working app, walkthrough (5) | Stage folders/tags, this README, `render.yaml` / Docker, [walkthrough script](docs/WALKTHROUGH.md) |
 
 ## AI assistance and reused code
 
 * **AI assistance disclosure:** as in Assignments 1 and 2, I used AI assistance (**Claude by Anthropic**) to generate the initial draft of this stage (the Express API, React client, tests, documentation and the screenshot scripts), starting from my own Assignment 1 and 2 projects. I reviewed, tested and can explain the code. The application and tests were run in a real environment (MongoDB, Chromium), and the screenshots are captured from the running app.
-* The *Add to calendar* enhancement was also drafted with Claude.
+* The *Add to calendar*, *Export CSV* and interface refresh enhancements were also drafted with Claude.
 * **Carried over from my own earlier stages:** the project idea, user problem, visual identity (green palette), the 6 materials, the 8 demo slots, the business rules and credit formula (Assignments 1 and 2), including the Assignment 1 and 2 code kept in their own folders.
 * **Libraries (npm, open source):** express, mongoose, bcryptjs, jsonwebtoken, cookie-parser, helmet, express-rate-limit, zod, dotenv, morgan, swagger-ui-express, react, react-dom, react-router-dom, vite, vitest, @testing-library/*, supertest.
 * **Fonts:** *Figtree* and *Bricolage Grotesque* (SIL Open Font License) via `@fontsource-variable/*`, bundled locally; no remote font requests.
@@ -229,7 +243,11 @@ The stages are also kept in their own earlier repositories (above). A 5-minute d
 
 ## Interface refresh
 
-The home page follows the collection week. A Monday to Saturday strip shows the open places per day and works as the day filter, and a collection truck drives to the chosen day. Slots are laid out as a weekly timetable, each place is a block, every material has its own colour and icon, and *My requests* shows how far each pickup has come. The green identity, the features and the API are unchanged. The drawings are original inline SVG (`Street.jsx`, `MaterialIcon.jsx` in `client/src/components`). The refresh was drafted with Claude. The screenshots above show the earlier design.
+The home page follows the collection week. A Monday to Saturday strip shows the open places per day and works as the day filter, and a collection truck drives to the chosen day. Slots are laid out as a weekly timetable, each place is a block, every material has its own colour and icon, and *My requests* shows how far each pickup has come. The green identity, the features and the API are unchanged. The drawings are original inline SVG (`Street.jsx`, `MaterialIcon.jsx` in `client/src/components`).
+
+![Login](screenshots/32-login.png)
+
+**32. Login page**, in the same design as sign up. See also screenshots 1, 2, 6, 14 and 15.
 
 ## Known limitations
 
