@@ -4,6 +4,7 @@ import { useAsync, useDebounce } from '../hooks/useAsync.js';
 import { useToast } from '../context/ToastContext.jsx';
 import BarList from '../components/BarList.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
+import ExportCsvButton from '../components/ExportCsvButton.jsx';
 import StatCard from '../components/StatCard.jsx';
 import StateBox, { RetryButton } from '../components/StateBox.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -74,7 +75,10 @@ export default function DashboardPage() {
         </>
       )}
 
-      <h2 className="section-title">Requests</h2>
+      <div className="page-head">
+        <h2 className="section-title">Requests</h2>
+        <ExportCsvButton filters={{ status: f.status, zone: f.zone, q }} materials={meta.data?.materials} disabled={rows.length === 0} />
+      </div>
       <form className="card filters filters-req" role="search" aria-label="Filter requests" onSubmit={(e) => e.preventDefault()}>
         <div className="field"><label htmlFor="r-q">Search</label>
           <input id="r-q" type="search" placeholder="Name, phone, address" value={f.q} onChange={(e) => change({ q: e.target.value })} /></div>
