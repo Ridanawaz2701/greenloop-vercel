@@ -63,7 +63,7 @@ All screenshots were captured from the running application (`screenshots/_captur
 | | |
 |---|---|
 | ![API docs](screenshots/26-api-docs.png) **26. API documentation** (Swagger UI at `/api/docs`). | ![API tests](screenshots/27-tests-api.png) **27. API tests: 57 passing** (normal, validation, unauthorized, concurrency). |
-| ![Client tests](screenshots/28-tests-client.png) **28. Client tests: 19 passing** (30 since the calendar enhancement). | ![MongoDB](screenshots/29-mongodb-data.png) **29. MongoDB contents** from `npm run inspect`: collections, unique and partial unique indexes, a bcrypt-hashed password. |
+| ![Client tests](screenshots/28-tests-client.png) **28. Client tests: 19 passing** (37 with the two enhancements). | ![MongoDB](screenshots/29-mongodb-data.png) **29. MongoDB contents** from `npm run inspect`: collections, unique and partial unique indexes, a bcrypt-hashed password. |
 
 ## Run it locally
 
@@ -107,7 +107,7 @@ JWT_SECRET=$(openssl rand -hex 32) docker compose up --build     # then open htt
 
 ```bash
 npm run test:server   # 57 API tests against a real MongoDB (database greenloop_test, wiped on each run)
-npm run test:client   # 30 Vitest tests
+npm run test:client   # 37 Vitest tests
 npm test              # both
 ```
 
@@ -140,6 +140,10 @@ npm test              # both
 ### Enhancement: Add to calendar
 
 A resident with a **confirmed** pickup can press **Add to calendar** on *My requests*. The browser downloads a standard `.ics` file (Google Calendar, Outlook, Apple Calendar) with the next pickup date and time, the address, the materials to have ready and a 1-hour reminder. It runs entirely in the client, so the API and database are unchanged. Code: `client/src/utils/calendar.js` and `client/src/components/AddToCalendarButton.jsx`.
+
+### Enhancement: Export requests as CSV
+
+On the dashboard a coordinator can press **Export CSV** to download the requests that match the current search, status and zone filters (all pages, not only the visible one) and open them in Excel or Google Sheets, for example as a collection list for the driver. It uses the existing `GET /api/requests` endpoint, so the server's coordinator check still applies and the API is unchanged. Text that looks like a spreadsheet formula is made harmless. Code: `client/src/utils/csv.js` and `client/src/components/ExportCsvButton.jsx`.
 
 ## PHP data model → MongoDB collections
 
@@ -178,7 +182,7 @@ Status codes used on purpose: 200, 201, 204, 400 (malformed id/JSON/filter), 401
 ## Testing
 
 * **`server/tests` (57 tests, node:test + supertest, real MongoDB):** registration/login/logout, bcrypt storage, role escalation attempt, NoSQL injection, forged/deleted-user tokens, rate limiting, CSRF origin and content-type checks, slot filters, full CRUD for slots and requests, every business rule, **ownership (403) and unauthenticated (401) cases on every protected endpoint**, the status workflow and illegal transitions, statistics, and a **concurrency test** (six people race for the last place; exactly one wins).
-* **`client/src` (30 tests, Vitest + Testing Library):** calendar file (dates, escaping, only for confirmed requests), credit calculation (matches the server), route guard behaviour for anonymous / allowed / wrong role, role-aware slot cards, login form error handling, state components.
+* **`client/src` (37 tests, Vitest + Testing Library):** CSV export (quoting, formulas, all pages, errors), calendar file (dates, escaping, only for confirmed requests), credit calculation (matches the server), route guard behaviour for anonymous / allowed / wrong role, role-aware slot cards, login form error handling, state components.
 
 ## Repository stages
 
@@ -214,13 +218,13 @@ The stages are also kept in their own earlier repositories (above). A 5-minute d
 | Express REST API and HTTP behaviour (8) | `server/src/routes`, `services`, OpenAPI at `/api/docs`, [docs/API.md](docs/API.md), deliberate status codes |
 | MongoDB schema, persistence, validation (7) | `server/src/models`, indexes, atomic counters, seed script, [data-model mapping](docs/DATA_MODEL_MAPPING.md), screenshot 29 |
 | Authentication, authorization, safe configuration (7) | bcrypt, httpOnly JWT cookie, role and ownership checks, env-based secrets, `.env.example`, Helmet, rate limiting |
-| Integration, additional feature, tests (5) | Coordinator workflow + aggregation dashboards; 57 API + 30 client tests incl. unauthorized cases |
+| Integration, additional feature, tests (5) | Coordinator workflow + aggregation dashboards; 57 API + 37 client tests incl. unauthorized cases |
 | GitHub history, README, working app, walkthrough (5) | Stage folders/tags, this README, `render.yaml` / Docker, [walkthrough script](docs/WALKTHROUGH.md) |
 
 ## AI assistance and reused code
 
 * **AI assistance disclosure:** as in Assignments 1 and 2, I used AI assistance (**Claude by Anthropic**) to generate the initial draft of this stage (the Express API, React client, tests, documentation and the screenshot scripts), starting from my own Assignment 1 and 2 projects. I reviewed, tested and can explain the code. The application and tests were run in a real environment (MongoDB, Chromium), and the screenshots are captured from the running app.
-* The *Add to calendar* enhancement was also drafted with Claude.
+* The *Add to calendar* and *Export CSV* enhancements were also drafted with Claude.
 * **Carried over from my own earlier stages:** the project idea, user problem, visual identity (green palette), the 6 materials, the 8 demo slots, the business rules and credit formula (Assignments 1 and 2), including the Assignment 1 and 2 code kept in their own folders.
 * **Libraries (npm, open source):** express, mongoose, bcryptjs, jsonwebtoken, cookie-parser, helmet, express-rate-limit, zod, dotenv, morgan, swagger-ui-express, react, react-dom, react-router-dom, vite, vitest, @testing-library/*, supertest.
 * **Fonts:** *Figtree* and *Bricolage Grotesque* (SIL Open Font License) via `@fontsource-variable/*`, bundled locally; no remote font requests.
