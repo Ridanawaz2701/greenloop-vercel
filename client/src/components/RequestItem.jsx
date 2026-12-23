@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import AddToCalendarButton from './AddToCalendarButton.jsx';
+import MaterialTags from './MaterialTags.jsx';
 import StatusBadge from './StatusBadge.jsx';
-import { STATUS_HELP, fmtPhone, kg, rs, shortDate } from '../utils/format.js';
+import StatusTrack from './StatusTrack.jsx';
+import { STATUS_HELP, fmtPhone, kg, rs } from '../utils/format.js';
 
 /** One pickup request as a card, for the resident's list. */
 export default function RequestItem({ request: r, materials, onCancel }) {
@@ -17,21 +19,15 @@ export default function RequestItem({ request: r, materials, onCancel }) {
         </div>
         <StatusBadge status={r.status} />
       </header>
+      <StatusTrack status={r.status} history={r.statusHistory} />
       <p className="status-help">{STATUS_HELP[r.status]}{last?.note ? <> · <q>{last.note}</q></> : null}</p>
-      <ul className="tags" aria-label="Materials">
-        {r.materials.map((m) => <li key={m} className="tag">{materials?.[m]?.label ?? m}</li>)}
-      </ul>
+      <MaterialTags codes={r.materials} materials={materials} label="Materials" />
       <dl className="facts">
         <div><dt>Weight</dt><dd>{kg(r.weight)}</dd></div>
         <div><dt>Est. credit</dt><dd>{rs(r.credit)}</dd></div>
         <div><dt>Phone</dt><dd className="nowrap">{fmtPhone(r.phone)}</dd></div>
         <div className="wide"><dt>Address</dt><dd>{r.address}</dd></div>
       </dl>
-      <ol className="timeline" aria-label="Status history">
-        {r.statusHistory.map((h, i) => (
-          <li key={i} className={`t-${h.status}`}><span>{h.status}</span> <time dateTime={h.at}>{shortDate(h.at)}</time></li>
-        ))}
-      </ol>
       <div className="req-actions">
         {canEdit && <Link className="btn btn-outline" to={`/request/${r.id}/edit`}>Edit</Link>}
         {r.status === 'confirmed' && <AddToCalendarButton request={r} materials={materials} />}

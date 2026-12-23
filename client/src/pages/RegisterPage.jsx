@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Alert from '../components/Alert.jsx';
+import AuthLayout from '../components/AuthLayout.jsx';
 import Field, { aria } from '../components/Field.jsx';
 
 export default function RegisterPage() {
@@ -33,8 +34,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="auth-wrap">
-      <form className="card auth-card" onSubmit={submit} noValidate>
+    <AuthLayout>
+      <form className="auth-card" onSubmit={submit} noValidate>
         <h1>Create an account</h1>
         <p className="muted">Resident accounts can request pickups and track them. Coordinator accounts are created by the GreenLoop team.</p>
         <Alert title={formError} />
@@ -50,6 +51,6 @@ export default function RegisterPage() {
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creating…' : 'Sign up'}</button>
         <p className="muted center">Already registered? <Link to="/login" state={location.state}>Log in</Link></p>
       </form>
-    </div>
+    </AuthLayout>
   );
 }
