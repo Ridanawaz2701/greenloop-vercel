@@ -1,3 +1,5 @@
+import MaterialIcon from './MaterialIcon.jsx';
+
 /** Checkbox group for materials. `accepted` (optional) disables the ones a slot does not take. */
 export default function MaterialChecklist({ legend, materials = {}, value, onChange, accepted, error, idPrefix = 'mat' }) {
   const toggle = (code) => onChange(value.includes(code) ? value.filter((c) => c !== code) : [...value, code]);
@@ -10,7 +12,8 @@ export default function MaterialChecklist({ legend, materials = {}, value, onCha
           return (
             <label key={code} className={`check ${blocked ? 'is-disabled' : ''}`}>
               <input type="checkbox" checked={value.includes(code)} disabled={blocked} onChange={() => toggle(code)} />
-              <span>{m.label}{blocked && <small> · not accepted</small>}</span>
+              <MaterialIcon code={code} />
+              <span>{m.label}{blocked && <small> not accepted</small>}</span>
             </label>
           );
         })}

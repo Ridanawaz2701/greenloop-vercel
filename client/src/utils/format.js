@@ -1,4 +1,4 @@
-/** Same credit rule as Assignments 1 and 2 (and the server): weight is split evenly across the chosen materials. */
+/** Same credit rule as the server: weight is split evenly across the chosen materials. */
 export function calcCredit(codes, weight, materials = {}) {
   const w = Number(weight);
   if (!codes.length || !(w > 0)) return 0;

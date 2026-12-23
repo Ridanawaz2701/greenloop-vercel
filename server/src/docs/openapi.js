@@ -11,7 +11,7 @@ export const openapi = {
   info: {
     title: 'GreenLoop API',
     version: '3.0.0',
-    description: 'Recycling Pickup Coordinator (CS344 Assignment 3). Log in with POST /api/auth/login: the response sets an httpOnly cookie that Swagger UI and the browser send automatically.',
+    description: 'Recycling Pickup Coordinator. Log in with POST /api/auth/login: the response sets an httpOnly cookie that Swagger UI and the browser send automatically.',
   },
   tags: [{ name: 'Auth' }, { name: 'Slots' }, { name: 'Requests' }, { name: 'Stats' }],
   components: {

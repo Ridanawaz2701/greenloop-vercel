@@ -19,12 +19,6 @@ export default function SlotFilters({ filters, onChange, onReset, meta }) {
           {meta && Object.entries(meta.materials).map(([c, m]) => <option key={c} value={c}>{m.label}</option>)}
         </select>
       </Field>
-      <Field id="f-day" label="Day">
-        <select id="f-day" value={filters.day} onChange={set('day')}>
-          <option value="">Any day</option>
-          {meta?.days.map((d) => <option key={d}>{d}</option>)}
-        </select>
-      </Field>
       <label className="check inline">
         <input type="checkbox" checked={filters.available} onChange={set('available')} />
         <span>Only slots with space</span>

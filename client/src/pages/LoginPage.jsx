@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Alert from '../components/Alert.jsx';
+import AuthLayout from '../components/AuthLayout.jsx';
 import Field, { aria } from '../components/Field.jsx';
 
 const SHOW_DEMO = import.meta.env.VITE_DEMO_HINT !== 'false';
@@ -34,8 +35,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="auth-wrap">
-      <form className="card auth-card" onSubmit={submit} noValidate>
+    <AuthLayout>
+      <form className="auth-card" onSubmit={submit} noValidate>
         <h1>Log in</h1>
         {location.state?.needLogin && <Alert kind="info" title="Please log in to continue." />}
         <Alert title={formError} />
@@ -58,6 +59,6 @@ export default function LoginPage() {
           </details>
         )}
       </form>
-    </div>
+    </AuthLayout>
   );
 }

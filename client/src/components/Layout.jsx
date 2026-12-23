@@ -10,7 +10,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <div className="container">GreenLoop · CS344 Web Engineering, Assignment 3 (MERN) · Idea #19 Recycling Pickup Coordinator</div>
+        <div className="container footer-row"><b>GreenLoop</b><span>Recycling pickups from your door, Monday to Saturday.</span></div>
       </footer>
     </>
   );
